@@ -1,0 +1,17 @@
+# bundle → Azure DevOps repo mapping for `make ado-bundle-push`.
+#
+# One row per bundle, tab-separated:
+#     <bundle_name>\t<ado_repo_name>
+#
+# - bundle_name      directory under `new/` (e.g. demo-translation)
+# - ado_repo_name    repo name in the EDP-DBT project on
+#                    ecolabdev.visualstudio.com. The repo must already
+#                    exist — ecolab creates it for us; if it doesn't
+#                    exist yet, ask them to create it first.
+#
+# Lines starting with `#` and blank lines are ignored. Add new bundles by
+# appending a row. The push script errors out with the bundle name if no
+# row matches, so the mapping is explicit per bundle (no implicit naming).
+#
+# bundle	ado_repo
+product_sales_test_product_sales	fdm_product

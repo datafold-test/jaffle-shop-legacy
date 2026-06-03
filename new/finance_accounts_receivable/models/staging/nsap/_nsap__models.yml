@@ -1,0 +1,829 @@
+---
+# models/staging/nsap/_nsap__models.yml
+version: 2
+models:
+  - name: stg_nsap__accounting_document
+    description: Staging model for NSAP AR line items (accounting document entity).
+      1:1 passthrough from IA_AR_LINE_ITEMS_NSAP.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - company_cd
+              - fiscal_year
+              - doc_num
+              - line_item
+    columns:
+      - name: client_cd
+        data_type: text
+        description: ''
+      - name: company_cd
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: customer_cd
+        data_type: text
+        description: ''
+      - name: special_gl_trans_type
+        data_type: text
+        description: ''
+      - name: special_gl_ind
+        data_type: text
+        description: ''
+      - name: clearing_dt
+        data_type: date
+        description: ''
+      - name: clearing_doc
+        data_type: text
+        description: ''
+      - name: assignment_cd
+        data_type: text
+        description: ''
+      - name: fiscal_year
+        data_type: number
+        description: ''
+        data_tests: [not_null]
+      - name: doc_num
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: line_item
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: posting_dt
+        data_type: date
+        description: ''
+      - name: document_dt
+        data_type: date
+        description: ''
+      - name: entry_dt
+        data_type: date
+        description: ''
+      - name: currency_cd
+        data_type: text
+        description: ''
+      - name: reference_doc_num
+        data_type: text
+        description: ''
+      - name: document_type
+        data_type: text
+        description: ''
+      - name: posting_period
+        data_type: text
+        description: ''
+      - name: posting_key
+        data_type: text
+        description: ''
+      - name: target_special_gl_ind
+        data_type: text
+        description: ''
+      - name: debit_credit_ind
+        data_type: text
+        description: ''
+      - name: business_area
+        data_type: text
+        description: ''
+      - name: tax_code
+        data_type: text
+        description: ''
+      - name: amount_in_loc_cur
+        data_type: number
+        description: ''
+      - name: amount_in_doc_cur
+        data_type: number
+        description: ''
+      - name: tax_amount_in_loc_cur
+        data_type: number
+        description: ''
+      - name: tax_amount_in_doc_cur
+        data_type: number
+        description: ''
+      - name: valuation_difference
+        data_type: number
+        description: ''
+      - name: valuation_difference_2
+        data_type: number
+        description: ''
+      - name: item_text
+        data_type: text
+        description: ''
+      - name: old_proj_num
+        data_type: text
+        description: ''
+      - name: order_num
+        data_type: text
+        description: ''
+      - name: asset_num
+        data_type: text
+        description: ''
+      - name: asset_sub_num
+        data_type: text
+        description: ''
+      - name: gl_account_num
+        data_type: text
+        description: ''
+      - name: gl_account
+        data_type: text
+        description: ''
+      - name: financial_budget
+        data_type: text
+        description: ''
+      - name: branch_account
+        data_type: text
+        description: ''
+      - name: baseline_payment_dt
+        data_type: date
+        description: ''
+      - name: terms_of_payment
+        data_type: text
+        description: ''
+      - name: cash_discount_days_1
+        data_type: number
+        description: ''
+      - name: cash_discount_days_2
+        data_type: number
+        description: ''
+      - name: net_payment_terms_period
+        data_type: number
+        description: ''
+      - name: cash_discount_percentage_1
+        data_type: number
+        description: ''
+      - name: cash_discount_percentage_2
+        data_type: number
+        description: ''
+      - name: discount_base
+        data_type: number
+        description: ''
+      - name: cash_discount_amt
+        data_type: number
+        description: ''
+      - name: discount_amt_in_doc_cur
+        data_type: number
+        description: ''
+      - name: payment_method
+        data_type: text
+        description: ''
+      - name: payment_block_key
+        data_type: text
+        description: ''
+      - name: fixed_payment_terms
+        data_type: text
+        description: ''
+      - name: house_bank
+        data_type: text
+        description: ''
+      - name: partner_bank_type
+        data_type: text
+        description: ''
+      - name: invoice_reference
+        data_type: text
+        description: ''
+      - name: fiscal_year_for_credit_memo
+        data_type: number
+        description: ''
+      - name: line_item_relevant_invoice
+        data_type: text
+        description: ''
+      - name: collective_invoice
+        data_type: text
+        description: ''
+      - name: doc_num_be_pymtn_req
+        data_type: text
+        description: ''
+      - name: fiscal_year_be_pymnt_req
+        data_type: number
+        description: ''
+      - name: company_cd_be_pymnt_req
+        data_type: text
+        description: ''
+      - name: return_before
+        data_type: date
+        description: ''
+      - name: dunning_block
+        data_type: text
+        description: ''
+      - name: dunning_key
+        data_type: text
+        description: ''
+      - name: last_dunned
+        data_type: date
+        description: ''
+      - name: dunning_level
+        data_type: number
+        description: ''
+      - name: dunning_area
+        data_type: text
+        description: ''
+      - name: net_doc_type_ind
+        data_type: text
+        description: ''
+      - name: net_down_pymnt_ind
+        data_type: text
+        description: ''
+      - name: individual_set_ind
+        data_type: text
+        description: ''
+      - name: investment_id
+        data_type: text
+        description: ''
+      - name: pymnt_transaction
+        data_type: text
+        description: ''
+      - name: tax_cd_1
+        data_type: text
+        description: ''
+      - name: amount_in_loc_cur_1
+        data_type: number
+        description: ''
+      - name: amount_in_foreign_cur_1
+        data_type: number
+        description: ''
+      - name: tax_cd_2
+        data_type: text
+        description: ''
+      - name: amount_in_loc_cur_2
+        data_type: number
+        description: ''
+      - name: amount_in_foreign_cur_2
+        data_type: number
+        description: ''
+      - name: tax_cd_3
+        data_type: text
+        description: ''
+      - name: amount_in_loc_cur_3
+        data_type: number
+        description: ''
+      - name: amount_in_foreign_cur_3
+        data_type: number
+        description: ''
+      - name: doc_status
+        data_type: text
+        description: ''
+      - name: trading_partner
+        data_type: text
+        description: ''
+      - name: billing_doc
+        data_type: text
+        description: ''
+      - name: follow_on_doc_type
+        data_type: text
+        description: ''
+      - name: inverted_due_dt
+        data_type: text
+        description: ''
+      - name: vat_reg_num
+        data_type: text
+        description: ''
+      - name: country_of_dest
+        data_type: text
+        description: ''
+      - name: country_of_source
+        data_type: text
+        description: ''
+      - name: reason_code
+        data_type: text
+        description: ''
+      - name: account_indicator
+        data_type: text
+        description: ''
+      - name: contract_type
+        data_type: text
+        description: ''
+      - name: contract_num
+        data_type: text
+        description: ''
+      - name: flow_type
+        data_type: text
+        description: ''
+      - name: bill_exch_usage
+        data_type: text
+        description: ''
+      - name: wbs_element
+        data_type: number
+        description: ''
+      - name: commitment_item
+        data_type: text
+        description: ''
+      - name: network_num
+        data_type: text
+        description: ''
+      - name: opertn_task_list_num
+        data_type: text
+        description: ''
+      - name: interncal_counter
+        data_type: text
+        description: ''
+      - name: eu_triangle_deal_ind
+        data_type: text
+        description: ''
+      - name: lc2_amount
+        data_type: number
+        description: ''
+      - name: lc3_amount
+        data_type: number
+        description: ''
+      - name: lc2_amount_1
+        data_type: number
+        description: ''
+      - name: lc2_amount_2
+        data_type: number
+        description: ''
+      - name: lc2_amount_3
+        data_type: number
+        description: ''
+      - name: lc3_amount_1
+        data_type: number
+        description: ''
+      - name: lc3_amount_2
+        data_type: number
+        description: ''
+      - name: lc3_amount_3
+        data_type: number
+        description: ''
+      - name: valuation_diff_3
+        data_type: number
+        description: ''
+      - name: reverse_clearning_ind
+        data_type: text
+        description: ''
+      - name: pymnt_meth_supplement
+        data_type: text
+        description: ''
+      - name: reversal_flag
+        data_type: text
+        description: ''
+      - name: lc2_tax_amount
+        data_type: number
+        description: ''
+      - name: lc3_tax_amount
+        data_type: number
+        description: ''
+      - name: lc2_cash_disc_amnt
+        data_type: number
+        description: ''
+      - name: lc3_cash_disc_amnt
+        data_type: number
+        description: ''
+      - name: reference_key_1
+        data_type: text
+        description: ''
+      - name: reference_key_2
+        data_type: text
+        description: ''
+      - name: doc_archived_ind
+        data_type: text
+        description: ''
+      - name: gl_currency
+        data_type: text
+        description: ''
+      - name: gl_amnt
+        data_type: number
+        description: ''
+      - name: scb_indicator
+        data_type: text
+        description: ''
+      - name: supplying_country
+        data_type: text
+        description: ''
+      - name: real_estate_ket
+        data_type: text
+        description: ''
+      - name: sales_document
+        data_type: text
+        description: ''
+      - name: number_field
+        data_type: text
+        description: ''
+      - name: sales_doc_item
+        data_type: text
+        description: ''
+      - name: schedule_line_num
+        data_type: text
+        description: ''
+      - name: funds_center
+        data_type: text
+        description: ''
+      - name: fund_cd
+        data_type: text
+        description: ''
+      - name: reference_dt
+        data_type: date
+        description: ''
+      - name: neg_posting
+        data_type: text
+        description: ''
+      - name: cost_center
+        data_type: text
+        description: ''
+      - name: pmnt_card_line_item
+        data_type: text
+        description: ''
+      - name: credit_control_area
+        data_type: text
+        description: ''
+      - name: payee_cd
+        data_type: text
+        description: ''
+      - name: profit_center
+        data_type: text
+        description: ''
+      - name: reference_key_3
+        data_type: text
+        description: ''
+      - name: withholding_tax_cd
+        data_type: text
+        description: ''
+      - name: interest_block
+        data_type: text
+        description: ''
+      - name: instruction_key_1
+        data_type: text
+        description: ''
+      - name: instruction_key_2
+        data_type: text
+        description: ''
+      - name: instruction_key_3
+        data_type: text
+        description: ''
+      - name: instruction_key_4
+        data_type: text
+        description: ''
+      - name: payment_sent
+        data_type: text
+        description: ''
+      - name: payment_reference
+        data_type: text
+        description: ''
+      - name: hedged_amount
+        data_type: number
+        description: ''
+      - name: settlement_run
+        data_type: text
+        description: ''
+      - name: pmnt_currency
+        data_type: text
+        description: ''
+      - name: pmnt_curr_amnt
+        data_type: number
+        description: ''
+      - name: business_place
+        data_type: text
+        description: ''
+      - name: section_code
+        data_type: text
+        description: ''
+      - name: accts_rble_pled_ind
+        data_type: text
+        description: ''
+      - name: diff_realized_1
+        data_type: number
+        description: ''
+      - name: diff_realized_2
+        data_type: number
+        description: ''
+      - name: diff_realized_3
+        data_type: number
+        description: ''
+      - name: earmarked_funds
+        data_type: text
+        description: ''
+      - name: document_item
+        data_type: text
+        description: ''
+      - name: grant_cd
+        data_type: text
+        description: ''
+      - name: transfer_to_execution
+        data_type: text
+        description: ''
+      - name: type_of_addtnl_recvabl
+        data_type: text
+        description: ''
+      - name: request_num
+        data_type: text
+        description: ''
+      - name: functional_area
+        data_type: text
+        description: ''
+      - name: real_estate_cd
+        data_type: text
+        description: ''
+      - name: partner_profit_ctr
+        data_type: text
+        description: ''
+      - name: line_item_id
+        data_type: text
+        description: ''
+      - name: clearning_fiscal_year
+        data_type: number
+        description: ''
+      - name: account_id
+        data_type: text
+        description: ''
+      - name: budget_period
+        data_type: text
+        description: ''
+      - name: mandate_reference
+        data_type: text
+        description: ''
+      - name: acct_assignment_cat
+        data_type: text
+        description: ''
+      - name: acct_assignment
+        data_type: text
+        description: ''
+      - name: transfer_dt_to_legal_dunning_proc
+        data_type: date
+        description: ''
+      - name: joint_venture
+        data_type: text
+        description: ''
+      - name: equity_group
+        data_type: text
+        description: ''
+      - name: billing_ind
+        data_type: text
+        description: ''
+      - name: mandate_open_contract
+        data_type: text
+        description: ''
+      - name: aud_source_file_name
+        data_type: text
+        description: ''
+      - name: aud_source_created_dttime
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_cdc_flag
+        data_type: text
+        description: ''
+      - name: aud_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_file_name
+        data_type: text
+        description: ''
+      - name: aud_primary_key_md5_value
+        data_type: text
+        description: ''
+      - name: aud_non_primary_key_md5_value
+        data_type: text
+        description: ''
+      - name: aud_region_cd
+        data_type: text
+        description: ''
+      - name: aud_source_system_nm
+        data_type: text
+        description: ''
+      - name: aud_country_cd
+        data_type: text
+        description: ''
+      - name: aud_source_subject_area
+        data_type: text
+        description: ''
+      - name: aud_company_cd
+        data_type: text
+        description: ''
+      - name: aud_lz_file_name
+        data_type: text
+        description: ''
+      - name: aud_lz_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_il_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_il_updated_dttm
+        data_type: timestamp_ntz
+        description: ''
+  - name: stg_nsap__dunning_block
+    description: Staging model for NSAP dunning block reason descriptions. 1:1 passthrough
+      from IA_DUNNING_BLOCK_REASON_DESCRIPTIONS_NSAP.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - client
+              - language_key
+              - dunning_block
+    columns:
+      - name: client
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: language_key
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: dunning_block
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: dunning_block_text
+        data_type: text
+        description: ''
+      - name: aud_source_file_name
+        data_type: text
+        description: ''
+      - name: aud_source_created_dttime
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_cdc_flag
+        data_type: text
+        description: ''
+      - name: aud_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_file_name
+        data_type: text
+        description: ''
+      - name: aud_primary_key_md5_value
+        data_type: text
+        description: ''
+      - name: aud_non_primary_key_md5_value
+        data_type: text
+        description: ''
+      - name: aud_region_cd
+        data_type: text
+        description: ''
+      - name: aud_source_system_nm
+        data_type: text
+        description: ''
+      - name: aud_country_cd
+        data_type: text
+        description: ''
+      - name: aud_source_subject_area
+        data_type: text
+        description: ''
+      - name: aud_company_cd
+        data_type: text
+        description: ''
+      - name: aud_lz_file_name
+        data_type: text
+        description: ''
+      - name: aud_lz_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_il_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_il_updated_dttm
+        data_type: timestamp_ntz
+        description: ''
+  - name: stg_nsap__dunning
+    description: Staging model for NSAP dunning key descriptions. 1:1 passthrough
+      from IA_DUNNING_KEY_DESCRIPTIONS_NSAP.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - client
+              - language_key
+              - dunning_key
+    columns:
+      - name: client
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: language_key
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: dunning_key
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: text
+        data_type: text
+        description: ''
+      - name: aud_source_file_name
+        data_type: text
+        description: ''
+      - name: aud_source_created_dttime
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_cdc_flag
+        data_type: text
+        description: ''
+      - name: aud_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_file_name
+        data_type: text
+        description: ''
+      - name: aud_primary_key_md5_value
+        data_type: text
+        description: ''
+      - name: aud_non_primary_key_md5_value
+        data_type: text
+        description: ''
+      - name: aud_region_cd
+        data_type: text
+        description: ''
+      - name: aud_source_system_nm
+        data_type: text
+        description: ''
+      - name: aud_country_cd
+        data_type: text
+        description: ''
+      - name: aud_source_subject_area
+        data_type: text
+        description: ''
+      - name: aud_company_cd
+        data_type: text
+        description: ''
+      - name: aud_lz_file_name
+        data_type: text
+        description: ''
+      - name: aud_lz_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_il_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_il_updated_dttm
+        data_type: timestamp_ntz
+        description: ''
+  - name: stg_nsap__reason_code_payment
+    description: Staging model for NSAP reason code text (payment reason codes). 1:1
+      passthrough from IA_REASON_CODE_TEXT_NSAP.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - client
+              - language_key
+              - company_cd
+              - reason_cd
+    columns:
+      - name: client
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: language_key
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: company_cd
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: reason_cd
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: short_text
+        data_type: text
+        description: ''
+      - name: long_text
+        data_type: text
+        description: ''
+      - name: aud_source_file_name
+        data_type: text
+        description: ''
+      - name: aud_source_created_dttime
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_cdc_flag
+        data_type: text
+        description: ''
+      - name: aud_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_file_name
+        data_type: text
+        description: ''
+      - name: aud_primary_key_md5_value
+        data_type: text
+        description: ''
+      - name: aud_non_primary_key_md5_value
+        data_type: text
+        description: ''
+      - name: aud_region_cd
+        data_type: text
+        description: ''
+      - name: aud_source_system_nm
+        data_type: text
+        description: ''
+      - name: aud_country_cd
+        data_type: text
+        description: ''
+      - name: aud_source_subject_area
+        data_type: text
+        description: ''
+      - name: aud_company_cd
+        data_type: text
+        description: ''
+      - name: aud_lz_file_name
+        data_type: text
+        description: ''
+      - name: aud_lz_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_il_created_dttm
+        data_type: timestamp_ntz
+        description: ''
+      - name: aud_il_updated_dttm
+        data_type: timestamp_ntz
+        description: ''

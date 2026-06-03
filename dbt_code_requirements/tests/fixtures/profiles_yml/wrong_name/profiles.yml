@@ -1,0 +1,6 @@
+ecolab_snowflake:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: foo

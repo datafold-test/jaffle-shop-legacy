@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: ebs
+    schema: src_prd_ebs_db
+    tables:
+      - name: ia_materials_ebs
+      - name: ib_billing_type

@@ -1,0 +1,49 @@
+[sqlfluff]
+dialect = snowflake
+templater = dbt
+max_line_length = 120
+processes = 4
+
+
+[sqlfluff:templater:dbt]
+project_dir = ./
+
+
+# aliasing
+[sqlfluff:rules:aliasing.forbid]
+force_enable = True
+
+
+# ambiguous
+[sqlfluff:rules:ambiguous.column_references]
+group_by_and_order_by_style = implicit
+
+
+# capitalisation
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.identifiers]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.types]
+extended_capitalisation_policy = lower
+
+
+# convention
+[sqlfluff:rules:convention.not_equal]
+preferred_not_equal_style = c_style
+
+[sqlfluff:rules:convention.casting_style]
+preferred_type_casting_style = shorthand
+
+
+# structure
+[sqlfluff:rules:structure.subquery]
+forbid_subquery_in = both

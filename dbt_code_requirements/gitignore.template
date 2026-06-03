@@ -1,0 +1,22 @@
+# Canonical .gitignore stamped into every new bundle by
+# scripts/scaffold_bundle.py. Determines what `make ado-bundle-push`
+# excludes when syncing the bundle to Azure DevOps. Per-bundle additions
+# can be made directly to the stamped file; common rules belong here.
+
+# dbt build artifacts
+target/
+logs/
+dbt_packages/
+.user.yml
+
+# Local virtualenv (created by `make check-init`)
+.venv/
+
+# Pre-commit cache
+.pre-commit-cache/
+
+# Rendered Bolt GoalSpec (regenerated per `make bolt-scaffold` run)
+.scaffold-goal.yaml
+
+# OS
+.DS_Store

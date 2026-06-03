@@ -1,0 +1,22 @@
+version: 2
+sources:
+  - name: ebs
+    schema: src_prd_ebs_db
+    tables:
+      - name: ia_materials_ebs
+        freshness:
+          warn_after:
+            count: 25
+            period: hour
+        tests:
+          - dbt_utils.unique_combination_of_columns:
+              combination_of_columns:
+                - source_sys_cd
+                - material_cd
+        columns:
+          - name: source_sys_cd
+            data_type: varchar
+            tests:
+              - not_null
+          - name: material_cd
+            data_type: varchar

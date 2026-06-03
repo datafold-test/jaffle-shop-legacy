@@ -1,0 +1,7 @@
+version: 2
+models:
+  - name: dim_x
+    description: One row per product-sales attribute combination, keyed by source system, sales org, distribution channel and product.
+    columns:
+      - name: x_key
+        data_type: varchar(18)

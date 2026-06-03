@@ -1,0 +1,7 @@
+version: 2
+models:
+  - name: int_good_group__foo
+    columns:
+      - name: id
+        data_type: varchar
+        tests: [unique, not_null]

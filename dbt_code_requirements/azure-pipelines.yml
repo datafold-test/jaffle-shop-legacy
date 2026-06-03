@@ -1,0 +1,39 @@
+trigger:
+  branches:
+    include: [main, dev]
+pr:
+  branches:
+    include: [main, dev]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  PYTHON_VERSION: '3.11'
+  DBT_PROJECT_EVALUATOR_SEVERITY: error
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: $(PYTHON_VERSION)
+
+  - script: |
+      pip install --quiet pre-commit "sqlfluff[dbt]" yamllint dbt-snowflake
+    displayName: Install tooling
+
+  - script: pre-commit run --all-files --show-diff-on-failure
+    displayName: Lint (sqlfluff + yamllint + custom checks)
+
+  - script: |
+      dbt deps
+      dbt parse
+    displayName: dbt deps + parse
+    env:
+      DBT_PROFILES_DIR: $(Build.SourcesDirectory)/.dbt
+
+  - script: |
+      dbt build --select package:dbt_project_evaluator dbt_project_evaluator_exceptions
+    displayName: dbt_project_evaluator (severity=error)
+    env:
+      DBT_PROFILES_DIR: $(Build.SourcesDirectory)/.dbt
+      DBT_PROJECT_EVALUATOR_SEVERITY: error

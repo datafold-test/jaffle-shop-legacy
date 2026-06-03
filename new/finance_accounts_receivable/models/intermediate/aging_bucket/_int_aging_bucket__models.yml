@@ -1,0 +1,15 @@
+---
+# TODO(translation): placeholder column inventory.
+# Intermediate columns are aspirational at scaffold time — the SQL bodies
+# in this folder are TODO(translation) placeholders, and the column list
+# below will be rewritten by the translation goal once the real bodies exist.
+version: 2
+models:
+  - name: int_aging_bucket__staged
+    description: Intermediate placeholder for aging_bucket. Chain-tail model feeding
+      dim_aging_bucket.
+    columns:
+      - name: placeholder_col
+        data_type: integer
+        description: ''
+        data_tests: [unique, not_null]

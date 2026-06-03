@@ -1,0 +1,7 @@
+version: 2
+models:
+  - name: int_x
+    description: Ephemeral model deriving plant descriptions from EBS sources.
+    columns:
+      - name: x_key
+        data_type: varchar(18)

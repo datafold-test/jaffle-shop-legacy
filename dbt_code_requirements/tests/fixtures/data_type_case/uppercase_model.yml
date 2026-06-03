@@ -1,0 +1,6 @@
+version: 2
+models:
+  - name: dim_x
+    columns:
+      - name: x_key
+        data_type: NUMBER(38,0)

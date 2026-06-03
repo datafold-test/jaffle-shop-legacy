@@ -1,0 +1,53 @@
+macros:
+  - name: generate_schema_name
+    description: Executes adapter specific or `default` macro.
+    arguments:
+      - name: custom_schema_name
+        type: string
+        description: The custom schema name to use for the model. If not provided, the default dbt behavior is used.
+      - name: node
+        type: string
+        description: The dbt node for which the schema name is being generated. This is used internally by dbt and should not be provided by the user.
+  
+
+  - name: default__generate_schema_name
+    description: |
+      Overrides dbt's default schema naming behavior for STG, PRD, and CI environments.  
+      When a custom schema name (e.g., PUBLISH) is specified, models are built in that schema directly, rather than in a prefixed schema like CORE_PUBLISH.  
+      In the DEV environment, the default dbt pattern (e.g., DBT_DEVELOPER_PUBLISH) is retained.
+
+      To set a custom schema, specify `+schema: <custom_schema_name>` in your project YAML or `schema='<custom_schema_name>'` in a model config.
+    arguments:
+      - name: custom_schema_name
+        type: string
+        description: The custom schema name to use for the model. If not provided, the default dbt behavior is used.
+      - name: node
+        type: string
+        description: The dbt node for which the schema name is being generated. This is used internally by dbt and should not be provided by the user.
+  
+
+  - name: add_audit_columns
+    description: Executes adapter specific or `default` macro.
+    arguments:
+      - name: existing_created_at_expr
+        type: column
+        description: The existing created_at column expression to preserve during incremental upserts.
+  
+
+  - name: default__add_audit_columns
+    description: |
+      Adds audit columns to a model. The following columns are added:
+
+      - aud_created_at: The timestamp when the record was created. This is set to the current timestamp when the record is inserted. If an existing created_at expression is provided, it will be preserved during incremental upserts.
+      - aud_updated_at: The timestamp when the record was last updated. This is set to the current timestamp when the record is inserted or updated.
+      - aud_dbt_invocation_id: The unique identifier for the dbt invocation that created or updated the record. This is set to the invocation_id variable provided by dbt.
+      - aud_dbt_run_started_at: The timestamp when the dbt run started. This is set to the run_started_at variable provided by dbt.
+
+      In your model SQL file, you can use the add_audit_columns macro as follows:
+
+      - non-incremental models: `add_audit_columns()`
+      - incremental models: `add_audit_columns(existing_created_at_expr='your_existing_created_at_column')`
+    arguments:
+      - name: existing_created_at_expr
+        type: column
+        description: The existing created_at column expression to preserve during incremental upserts.

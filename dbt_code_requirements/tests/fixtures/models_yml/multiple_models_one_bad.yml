@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: stg_ebs__good
+    columns:
+      - name: id
+        data_type: varchar
+        tests:
+          - unique
+          - not_null
+  - name: stg_ebs__bad
+    columns:
+      - name: id
+        data_type: varchar
+        # no tests at all → fails unique + not_null

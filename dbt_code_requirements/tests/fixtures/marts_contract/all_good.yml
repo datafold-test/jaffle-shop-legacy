@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: dim_product_sales
+    description: "Product sales dimension."
+    config:
+      access: public
+      contract:
+        enforced: true
+    columns:
+      - name: product_sales_key
+        data_type: varchar

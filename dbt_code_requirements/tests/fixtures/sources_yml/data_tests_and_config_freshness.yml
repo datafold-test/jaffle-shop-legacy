@@ -1,0 +1,27 @@
+# dbt 1.8+ shape: `config.freshness:` and `data_tests:` keys.
+version: 2
+sources:
+  - name: ebs
+    config:
+      freshness:
+        warn_after:
+          count: 25
+          period: hour
+      loaded_at_field: aud_il_updated_dttm
+    tables:
+      - name: ia_item_cat_grp_mat_master_ebs
+        data_tests:
+          - dbt_utils.unique_combination_of_columns:
+              arguments:
+                combination_of_columns:
+                  - client_cd
+                  - language_key
+        columns:
+          - name: client_cd
+            data_type: varchar
+            data_tests:
+              - not_null
+          - name: language_key
+            data_type: varchar
+            data_tests:
+              - not_null

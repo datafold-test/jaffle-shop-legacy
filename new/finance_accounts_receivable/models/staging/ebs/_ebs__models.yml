@@ -1,0 +1,388 @@
+---
+version: 2
+models:
+  - name: stg_ebs__accounting_document
+    description: Staging model for EBS AR line items (accounting document entity).
+      1:1 passthrough from IA_LINE_ITEMS_WITH_DELTA_EXTRACTION_EBS.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - COMPANY_CD
+              - FISCAL_YEAR_DT
+              - ACCOUNTING_DOC_NUM
+              - LINE_ITEM_NUM
+    columns:
+      - name: DI_SEQUENCE_NUM
+        data_type: number
+      - name: DI_OPERATION_TYPE_CD
+        data_type: text
+      - name: COMPANY_CD
+        data_type: text
+        data_tests: [not_null]
+      - name: FISCAL_YEAR_DT
+        data_type: number
+        data_tests: [not_null]
+      - name: ACCOUNTING_DOC_NUM
+        data_type: text
+        data_tests: [not_null]
+      - name: LINE_ITEM_NUM
+        data_type: number
+        data_tests: [not_null]
+      - name: SUB_ITEMNUM
+        data_type: text
+      - name: FI_ITEM_STATUS_CD
+        data_type: text
+      - name: CUSTOMER_NUM
+        data_type: text
+      - name: CREDIT_CONTROL_AREA_CD
+        data_type: text
+      - name: DUNNIN_AREA_MEAS
+        data_type: text
+      - name: ACCOUNT_TYPE_CD
+        data_type: text
+      - name: GL_IND
+        data_type: text
+      - name: ACCOUNTING_DOC_TYPE_CD
+        data_type: text
+      - name: POSTING_KEY_CD
+        data_type: text
+      - name: FISCAL_YEAR_VARIANT_CD
+        data_type: text
+      - name: DOC_DT
+        data_type: date
+      - name: DOC_POSTING_DT
+        data_type: date
+      - name: ACC_DOC_ENTER_DT
+        data_type: date
+      - name: CLEAR_DT
+        data_type: date
+      - name: LAST_DUNN_DT
+        data_type: date
+      - name: PAYMENT_DUE_DT
+        data_type: date
+      - name: TERMS1_CASH_DISCOUNT_DUE_DT
+        data_type: date
+      - name: TERMS2_CASH_DISCOUNT_DUE_DT
+        data_type: date
+      - name: BASELINE_DUE_DT_FOR_DUE_DT_CALC
+        data_type: date
+      - name: FIRST_CASH_DISC_DAYS_TM
+        data_type: number
+      - name: SECOND_CASH_DISC_DAYS_TM
+        data_type: number
+      - name: NET_PAY_TERMS_TM
+        data_type: number
+      - name: CASH_DISC1_PCT
+        data_type: number
+      - name: CASH_DISC2_PCT
+        data_type: number
+      - name: COUNTR_CD
+        data_type: text
+      - name: PAYMENT_METHOD_CD
+        data_type: text
+      - name: PAYMENT_KEY_TERMS_CD
+        data_type: text
+      - name: PAY_BLOCK_KEY_CD
+        data_type: text
+      - name: PAYMENT_REASON_CD
+        data_type: text
+      - name: DUNNING_BLOCK_CD
+        data_type: text
+      - name: DUNNING_CD
+        data_type: text
+      - name: DUNNING_LEV_CD
+        data_type: number
+      - name: LOCAL_CURR_CD
+        data_type: text
+      - name: LOCAL_CURR_DEBIT_AMT
+        data_type: number
+      - name: LOCAL_CURR_CREDIT_AMT
+        data_type: number
+      - name: LOCAL_CURR_SIGNED_AMT
+        data_type: number
+      - name: LOCAL_CURR_CASH_DISCOUNT_AMT
+        data_type: number
+      - name: CURRENCY_CD
+        data_type: text
+      - name: DOC_CURR_DEBIT_AMT
+        data_type: number
+      - name: DOC_CURR_CREDIT_AMT
+        data_type: number
+      - name: SIGNED_FOREIGN_AMT
+        data_type: number
+      - name: ELIGIBLE_DOC_DISCOUNT_AMT
+        data_type: number
+      - name: DOC_DISCOUNT_AMT
+        data_type: number
+      - name: CHART_OF_ACCOUNTS_CD
+        data_type: text
+      - name: GL_ACCOUNT_CD
+        data_type: text
+      - name: GL_ACCOUNT_NUM
+        data_type: text
+      - name: BRANCH_ACCOUNTNUM
+        data_type: text
+      - name: CLEARING_DOCNUM
+        data_type: text
+      - name: REFER_DOC_NUM
+        data_type: text
+      - name: TXN_INVOICENUM
+        data_type: text
+      - name: INVOICE_FISCALYEAR_NUM
+        data_type: number
+      - name: INVOICE_LINE_ITEM_CD
+        data_type: number
+      - name: SALES_DISTR_DOC_NUM
+        data_type: text
+      - name: BUSINESS_PARTNER_REF_KEY1_CD
+        data_type: text
+      - name: BUSINESS_PARTNER_REF_KEY2_CD
+        data_type: text
+      - name: LINE_ITEM_REF_KEY_CD
+        data_type: text
+      - name: ITEM_TXT
+        data_type: text
+      - name: NEGATIVE_POSTING_IND
+        data_type: text
+      - name: DOC_ARCHIVE_IND
+        data_type: text
+      - name: SPL_GL_TRANSACTIONTYPE_CD
+        data_type: text
+      - name: RECORD_MODE_CD
+        data_type: text
+      - name: ASSIGNMENT_NUM
+        data_type: text
+      - name: REFERENCE_TXN_AMT
+        data_type: text
+      - name: REFERENCE_KEY_CD
+        data_type: text
+      - name: DOCSTATUS_CD
+        data_type: text
+      - name: LOCAL_CURR_AMT
+        data_type: number
+      - name: LOCAL_CURR2_AMT
+        data_type: number
+      - name: LOCAL_CURR3_AMT
+        data_type: number
+      - name: FISCAL_YEAR_NUM
+        data_type: number
+      - name: SECOND_CURRENCY_KEY_CD
+        data_type: text
+      - name: THIRD_CURRENCY_KEY_CD
+        data_type: text
+      - name: FISCAL_PERIOD_DT
+        data_type: number
+      - name: WBS_ELEMENT_CD
+        data_type: number
+      - name: DEBIT_CREDIT_IND
+        data_type: text
+      - name: DOC_CURRENCY_AMT
+        data_type: number
+      - name: PROFIT_CENTER_CD
+        data_type: text
+      - name: INTERNAL_DOC_HEADER_KEY
+        data_type: text
+      - name: ODQ_CHANGE_MODE_CD
+        data_type: text
+      - name: ODQ_ENTITY_CNTR_CD
+        data_type: number
+      - name: AUD_SOURCE_FILE_NAME
+        data_type: text
+      - name: AUD_SOURCE_CREATED_DTTIME
+        data_type: timestamp_ntz
+      - name: AUD_CDC_FLAG
+        data_type: text
+      - name: AUD_CREATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_FILE_NAME
+        data_type: text
+      - name: AUD_PRIMARY_KEY_MD5_VALUE
+        data_type: text
+      - name: AUD_NON_PRIMARY_KEY_MD5_VALUE
+        data_type: text
+      - name: AUD_REGION_CD
+        data_type: text
+      - name: AUD_SOURCE_SYSTEM_NM
+        data_type: text
+      - name: AUD_COUNTRY_CD
+        data_type: text
+      - name: AUD_SOURCE_SUBJECT_AREA
+        data_type: text
+      - name: AUD_COMPANY_CD
+        data_type: text
+      - name: AUD_LZ_FILE_NAME
+        data_type: text
+      - name: AUD_LZ_CREATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_IL_CREATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_IL_UPDATED_DTTM
+        data_type: timestamp_ntz
+  - name: stg_ebs__dunning_block
+    description: Staging model for EBS dunning block reference data (dunning block
+      entity). 1:1 passthrough from IA_DUNNING_BLOCK_TEXT_EBS.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - LANGUAGE_CD
+              - DUNNING_BLOCK
+              - AUD_SOURCE_FILE_NAME
+    columns:
+      - name: LANGUAGE_CD
+        data_type: text
+        data_tests: [not_null]
+      - name: DUNNING_BLOCK
+        data_type: text
+      - name: DUNNING_BLOCK_DESC
+        data_type: text
+      - name: ODQ_CHANGE_MODE_CD
+        data_type: text
+      - name: ODQ_ENTITY_CNTR_CD
+        data_type: number
+      - name: AUD_SOURCE_FILE_NAME
+        data_type: text
+      - name: AUD_SOURCE_CREATED_DTTIME
+        data_type: timestamp_ntz
+      - name: AUD_CDC_FLAG
+        data_type: text
+      - name: AUD_CREATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_FILE_NAME
+        data_type: text
+      - name: AUD_PRIMARY_KEY_MD5_VALUE
+        data_type: text
+      - name: AUD_NON_PRIMARY_KEY_MD5_VALUE
+        data_type: text
+      - name: AUD_REGION_CD
+        data_type: text
+      - name: AUD_SOURCE_SYSTEM_NM
+        data_type: text
+      - name: AUD_COUNTRY_CD
+        data_type: text
+      - name: AUD_SOURCE_SUBJECT_AREA
+        data_type: text
+      - name: AUD_COMPANY_CD
+        data_type: text
+      - name: AUD_LZ_FILE_NAME
+        data_type: text
+      - name: AUD_LZ_CREATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_IL_UPDATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_IL_CREATED_DTTM
+        data_type: timestamp_ntz
+  - name: stg_ebs__dunning
+    description: Staging model for EBS dunning key reference data (dunning entity).
+      1:1 passthrough from IA_DUNNING_KEY_TEXT_EBS.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - LANGUAGE_CD
+              - DUNNING_KEY
+    columns:
+      - name: LANGUAGE_CD
+        data_type: text
+        data_tests: [not_null]
+      - name: DUNNING_KEY
+        data_type: text
+      - name: DUNNING_KEY_DESC
+        data_type: text
+      - name: ODQ_CHANGE_MODE_CD
+        data_type: text
+      - name: ODQ_ENTITY_CNTR_CD
+        data_type: number
+      - name: AUD_SOURCE_FILE_NAME
+        data_type: text
+      - name: AUD_SOURCE_CREATED_DTTIME
+        data_type: timestamp_ntz
+      - name: AUD_CDC_FLAG
+        data_type: text
+      - name: AUD_CREATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_FILE_NAME
+        data_type: text
+      - name: AUD_PRIMARY_KEY_MD5_VALUE
+        data_type: text
+      - name: AUD_NON_PRIMARY_KEY_MD5_VALUE
+        data_type: text
+      - name: AUD_REGION_CD
+        data_type: text
+      - name: AUD_SOURCE_SYSTEM_NM
+        data_type: text
+      - name: AUD_COUNTRY_CD
+        data_type: text
+      - name: AUD_SOURCE_SUBJECT_AREA
+        data_type: text
+      - name: AUD_COMPANY_CD
+        data_type: text
+      - name: AUD_LZ_FILE_NAME
+        data_type: text
+      - name: AUD_LZ_CREATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_IL_UPDATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_IL_CREATED_DTTM
+        data_type: timestamp_ntz
+  - name: stg_ebs__reason_code_payment
+    description: Staging model for EBS reason code payment reference data (reason
+      code payment entity). 1:1 passthrough from IA_REASON_CODE_PAYMENTS_TEXT_EBS.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - LANGUAGE_CD
+              - COMPANY_CD
+              - PAYMENT_REASON_CD
+              - AUD_SOURCE_FILE_NAME
+    columns:
+      - name: LANGUAGE_CD
+        data_type: text
+        data_tests: [not_null]
+      - name: COMPANY_CD
+        data_type: text
+        data_tests: [not_null]
+      - name: PAYMENT_REASON_CD
+        data_type: text
+      - name: SHORT_REASON_TEXT_CD
+        data_type: text
+      - name: LONG_REASON_TEXT_CD
+        data_type: text
+      - name: ODQ_CHANGE_MODE_CD
+        data_type: text
+      - name: ODQ_ENTITY_CNTR_CD
+        data_type: number
+      - name: AUD_SOURCE_FILE_NAME
+        data_type: text
+      - name: AUD_SOURCE_CREATED_DTTIME
+        data_type: timestamp_ntz
+      - name: AUD_CDC_FLAG
+        data_type: text
+      - name: AUD_CREATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_FILE_NAME
+        data_type: text
+      - name: AUD_PRIMARY_KEY_MD5_VALUE
+        data_type: text
+      - name: AUD_NON_PRIMARY_KEY_MD5_VALUE
+        data_type: text
+      - name: AUD_REGION_CD
+        data_type: text
+      - name: AUD_SOURCE_SYSTEM_NM
+        data_type: text
+      - name: AUD_COUNTRY_CD
+        data_type: text
+      - name: AUD_SOURCE_SUBJECT_AREA
+        data_type: text
+      - name: AUD_COMPANY_CD
+        data_type: text
+      - name: AUD_LZ_FILE_NAME
+        data_type: text
+      - name: AUD_LZ_CREATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_IL_UPDATED_DTTM
+        data_type: timestamp_ntz
+      - name: AUD_IL_CREATED_DTTM
+        data_type: timestamp_ntz

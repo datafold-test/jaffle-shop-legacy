@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: ebs
+    schema: src_prd_ebs_db
+    tables:
+      - name: ia_materials_ebs
+        columns:
+          - name: material_cd
+            data_type: varchar
+            tests:
+              - unique
+              - not_null

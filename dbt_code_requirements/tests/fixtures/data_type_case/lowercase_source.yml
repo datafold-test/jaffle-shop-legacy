@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: ebs
+    tables:
+      - name: ia_x_ebs
+        columns:
+          - name: di_sequence_num
+            data_type: number(10,0)

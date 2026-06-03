@@ -1,0 +1,270 @@
+---
+version: 2
+models:
+  - name: dim_accounting_document
+    config:
+      access: public
+      contract:
+        enforced: true
+    description: >-
+      Accounting-document dimension (accounts receivable): one row per accounting
+      document.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - SOURCE_SYS_CD
+              - ACCOUNTING_DOCUMENT_CD
+              - ACCOUNTING_DOCUMENT_ITEM_CD
+              - FISCAL_YEAR_CD
+              - COMPANY_CD
+    columns:
+      - name: ACCOUNTING_DOCUMENT_KEY
+        data_type: number
+        description: ''
+        data_tests: [not_null]
+      - name: SOURCE_SYS_CD
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: ACCOUNTING_DOCUMENT_CD
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: ACCOUNTING_DOCUMENT_ITEM_CD
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: FISCAL_YEAR_CD
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: COMPANY_CD
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      # Audit columns emitted by {{ edp_utils.add_audit_columns() }} on the
+      # translated mart (AGENT_BRIEF §4). Source of truth:
+      # private_deps/edp_utils/macros/add_audit_columns.sql. Replaces the
+      # legacy Harmony AUD_SF_* set carried on the legacy *_dim_g table.
+      - name: aud_created_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+      - name: aud_updated_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+      - name: aud_dbt_invocation_id
+        data_type: text
+        data_tests: [not_null]
+      - name: aud_dbt_run_started_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+  - name: dim_aging_bucket
+    config:
+      access: public
+      contract:
+        enforced: true
+    description: >-
+      Aging-bucket dimension (accounts receivable): one row per aging bucket.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - SOURCE_SYS_CD
+              - AGING_BUCKET_CD
+    columns:
+      - name: AGING_BUCKET_KEY
+        data_type: number
+        description: ''
+        data_tests: [not_null]
+      - name: SOURCE_SYS_CD
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: AGING_BUCKET_CD
+        data_type: number
+        description: ''
+        data_tests: [not_null]
+      - name: AGING_BUCKET_DESC
+        data_type: text
+        description: ''
+      - name: AGING_1_DAYS_DESC
+        data_type: text
+        description: ''
+      - name: AGING_31_DAYS_DESC
+        data_type: text
+        description: ''
+      - name: AGING_61_DAYS_DESC
+        data_type: text
+        description: ''
+      - name: AGING_91_DAYS_DESC
+        data_type: text
+        description: ''
+      - name: PD_1_90_DAYS_DESC
+        data_type: text
+        description: ''
+      - name: AGING_BAD_DEBT_DESC
+        data_type: text
+        description: ''
+      - name: AGING_MONTH_END_DESC
+        data_type: text
+        description: ''
+      - name: AGING_30_DAY_INCREMENTS_DESC
+        data_type: text
+        description: ''
+      # Audit columns emitted by {{ edp_utils.add_audit_columns() }} on the
+      # translated mart (AGENT_BRIEF §4). Source of truth:
+      # private_deps/edp_utils/macros/add_audit_columns.sql. Replaces the
+      # legacy Harmony AUD_SF_* set carried on the legacy *_dim_g table.
+      - name: aud_created_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+      - name: aud_updated_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+      - name: aud_dbt_invocation_id
+        data_type: text
+        data_tests: [not_null]
+      - name: aud_dbt_run_started_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+      - name: FIN_AGING_MONTH_END_DESC
+        data_type: text
+        description: ''
+  - name: dim_dunning_block
+    config:
+      access: public
+      contract:
+        enforced: true
+    description: >-
+      Dunning-block dimension (accounts receivable): one row per dunning block.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - SOURCE_SYS_CD
+              - DUNNING_BLOCK_CD
+    columns:
+      - name: DUNNING_BLOCK_KEY
+        data_type: number
+        description: ''
+        data_tests: [not_null]
+      - name: SOURCE_SYS_CD
+        data_type: text
+        description: ''
+      - name: DUNNING_BLOCK_CD
+        data_type: text
+        description: ''
+      - name: DUNNING_BLOCK_DESC
+        data_type: text
+        description: ''
+      # Audit columns emitted by {{ edp_utils.add_audit_columns() }} on the
+      # translated mart (AGENT_BRIEF §4). Source of truth:
+      # private_deps/edp_utils/macros/add_audit_columns.sql. Replaces the
+      # legacy Harmony AUD_SF_* set carried on the legacy *_dim_g table.
+      - name: aud_created_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+      - name: aud_updated_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+      - name: aud_dbt_invocation_id
+        data_type: text
+        data_tests: [not_null]
+      - name: aud_dbt_run_started_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+  - name: dim_dunning
+    config:
+      access: public
+      contract:
+        enforced: true
+    description: >-
+      Dunning dimension (accounts receivable): one row per dunning level.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - SOURCE_SYS_CD
+              - DUNNING_CD
+    columns:
+      - name: DUNNING_KEY
+        data_type: number
+        description: ''
+        data_tests: [not_null]
+      - name: SOURCE_SYS_CD
+        data_type: text
+        description: ''
+      - name: DUNNING_CD
+        data_type: text
+        description: ''
+      - name: DUNNING_DESC
+        data_type: text
+        description: ''
+      # Audit columns emitted by {{ edp_utils.add_audit_columns() }} on the
+      # translated mart (AGENT_BRIEF §4). Source of truth:
+      # private_deps/edp_utils/macros/add_audit_columns.sql. Replaces the
+      # legacy Harmony AUD_SF_* set carried on the legacy *_dim_g table.
+      - name: aud_created_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+      - name: aud_updated_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+      - name: aud_dbt_invocation_id
+        data_type: text
+        data_tests: [not_null]
+      - name: aud_dbt_run_started_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+  - name: dim_reason_code_payment
+    config:
+      access: public
+      contract:
+        enforced: true
+    description: >-
+      Payment reason-code dimension (accounts receivable): one row per payment reason
+      code.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - SOURCE_SYS_CD
+              - COMPANY_CD
+              - PAYMENT_REASON_CD
+    columns:
+      - name: REASON_CODE_PAYMENT_KEY
+        data_type: number
+        description: ''
+        data_tests: [not_null]
+      - name: SOURCE_SYS_CD
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: COMPANY_CD
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: PAYMENT_REASON_CD
+        data_type: text
+        description: ''
+        data_tests: [not_null]
+      - name: PAYMENT_REASON_DESC
+        data_type: text
+        description: ''
+      # Audit columns emitted by {{ edp_utils.add_audit_columns() }} on the
+      # translated mart (AGENT_BRIEF §4). Source of truth:
+      # private_deps/edp_utils/macros/add_audit_columns.sql. Replaces the
+      # legacy Harmony AUD_SF_* set carried on the legacy *_dim_g table.
+      - name: aud_created_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+      - name: aud_updated_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]
+      - name: aud_dbt_invocation_id
+        data_type: text
+        data_tests: [not_null]
+      - name: aud_dbt_run_started_at
+        data_type: timestamp_ntz
+        data_tests: [not_null]

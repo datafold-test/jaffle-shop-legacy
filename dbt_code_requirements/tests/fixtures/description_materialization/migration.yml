@@ -1,0 +1,7 @@
+version: 2
+models:
+  - name: dim_x
+    description: Product sales dimension, migrated from legacy base_model.product_sales_dim_g.
+    columns:
+      - name: x_key
+        data_type: varchar(18)

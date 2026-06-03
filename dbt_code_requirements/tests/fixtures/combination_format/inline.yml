@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: ebs
+    tables:
+      - name: ia_x_ebs
+        data_tests:
+          - dbt_utils.unique_combination_of_columns:
+              arguments:
+                combination_of_columns: [product_num, sales_org_cd, dist_channel_cd]

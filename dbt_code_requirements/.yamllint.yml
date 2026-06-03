@@ -1,0 +1,41 @@
+# Source: clean-code — https://ecolabdev.visualstudio.com/EDP-DBT/_wiki/wikis/Ecolab%20dbt%20Onboarding%20Wiki/319/020-clean-code-principles-for-dbt-projects
+# (YML section: 2-space indent, ≤120 char lines.) Block sequences are
+# indented one level (2 spaces) under their parent key — the dbt-community
+# default. yamlfix runs as an auto-fix hook before yamllint to enforce this.
+
+extends: default
+
+rules:
+  line-length:
+    max: 120
+    level: error
+  indentation:
+    spaces: 2
+    indent-sequences: true
+    check-multi-line-strings: false
+  empty-lines:
+    max: 2
+    max-start: 0
+    max-end: 1
+  document-start: disable
+  truthy:
+    allowed-values: ['true', 'false']
+    check-keys: false
+  comments:
+    min-spaces-from-content: 1
+  comments-indentation: disable
+  braces:
+    max-spaces-inside: 1
+    min-spaces-inside: 0
+  brackets:
+    max-spaces-inside: 1
+    min-spaces-inside: 0
+
+ignore: |
+  dbt_packages/
+  target/
+  logs/
+  .venv/
+  .git/
+  .pre-commit-config.yaml
+  .yamllint.yml

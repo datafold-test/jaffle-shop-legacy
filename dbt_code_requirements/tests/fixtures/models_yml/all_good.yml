@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: stg_ebs__materials
+    columns:
+      - name: material_cd
+        data_type: varchar
+        tests:
+          - unique
+          - not_null
+      - name: material_name
+        data_type: varchar

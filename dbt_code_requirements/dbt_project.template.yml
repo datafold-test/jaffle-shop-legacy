@@ -1,0 +1,68 @@
+# Canonical dbt_project.yml template stamped into every new bundle by
+# scripts/scaffold_bundle.py. The bundle name token below is substituted
+# with the actual bundle name at stamp time.
+#
+# Mirrors the live reference at reference/fdm_product/dbt_project.yml for the
+# parts that generalize: materializations per layer, audit disabled at the
+# project level, marts published to a dedicated schema. Org-specific config
+# (groups, project ids, evaluator excludes) stays out — bundles set those
+# if/when they need them.
+
+name: '<BUNDLE>'
+version: '1.0.0'
+config-version: 2
+
+profile: 'default'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  <BUNDLE>:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: publish
+    audit:
+      +enabled: false
+
+# Route dbt macro calls through edp_utils first so Ecolab's audit/adapter
+# overrides (e.g. add_audit_columns) resolve at compile time. Mirrors
+# reference/fdm_product/dbt_project.yml.
+dispatch:
+  - macro_namespace: dbt
+    search_order: ['edp_utils', 'dbt']
+
+# dbt_project_evaluator wiring — runs in `make check-db` (CI parity) and
+# fails on DAG-level lints (unused sources, source fanout, rejoining of
+# upstream concepts, missing PK tests). Defaults to warn locally; CI sets
+# DBT_PROJECT_EVALUATOR_SEVERITY=error. The audit layer is excluded
+# because audit baselines deliberately re-read upstream sources for
+# legacy parity. The shipped exception-seed is disabled — exceptions
+# are tracked in-bundle if/when needed. Mirrors
+# reference/fdm_product/dbt_project.yml.
+vars:
+  exclude_paths_from_project:
+    - "models/audit/"
+    - "analyses/audit/"
+
+data_tests:
+  dbt_project_evaluator:
+    +severity: "{{ env_var('DBT_PROJECT_EVALUATOR_SEVERITY', 'warn') }}"
+
+seeds:
+  dbt_project_evaluator:
+    dbt_project_evaluator_exceptions:
+      +enabled: False

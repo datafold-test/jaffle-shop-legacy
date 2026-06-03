@@ -1,0 +1,17 @@
+# Nested `config.freshness` must still be 25h; this one is 24h.
+version: 2
+sources:
+  - name: ebs
+    config:
+      freshness:
+        warn_after:
+          count: 24
+          period: hour
+    tables:
+      - name: ia_foo
+        columns:
+          - name: id
+            data_type: varchar
+            data_tests:
+              - unique
+              - not_null

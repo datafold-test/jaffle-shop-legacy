@@ -1,0 +1,15 @@
+---
+# TODO(translation): placeholder column inventory.
+# Intermediate columns are aspirational at scaffold time — the SQL bodies
+# in this folder are TODO(translation) placeholders, and the column list
+# below will be rewritten by the translation goal once the real bodies exist.
+version: 2
+models:
+  - name: int_accounting_document__unioned
+    description: Intermediate placeholder for accounting_document. Chain-tail model
+      feeding dim_accounting_document.
+    columns:
+      - name: placeholder_col
+        data_type: integer
+        description: ''
+        data_tests: [unique, not_null]

@@ -1,0 +1,13 @@
+default:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('ECOLAB_SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('ECOLAB_SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('ECOLAB_SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: DMA_ECOLAB
+      database: POV_DBT_DEV_WRKS_DB
+      warehouse: DMA_ECOLAB
+      schema: PUBLIC
+      threads: 4

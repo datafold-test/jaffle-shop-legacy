@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: ebs
+    tables:
+      - name: ia_product_sales_attribute_ebs
+        identifier: IA_PRODUCT_SALES_ATTRIBUTE_EBS
+        columns:
+          - name: product_num
+            data_type: varchar(18)

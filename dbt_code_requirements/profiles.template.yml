@@ -1,0 +1,19 @@
+# NOTE: This profile is provided for local/manual use. The platform's
+# `run_dbt` tool injects user/password and is INCOMPATIBLE with the
+# Snowflake data source's OAuth / workload-identity auth (fails with
+# `250001: Incorrect username or password`). See README.md for the
+# documented workaround.
+default:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('ECOLAB_SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('ECOLAB_SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('ECOLAB_SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('ECOLAB_SNOWFLAKE_PRIVATE_KEY_PASSPHRASE', '') }}"
+      role: "{{ env_var('ECOLAB_SNOWFLAKE_ROLE', 'DMA_ECOLAB') }}"
+      database: "{{ env_var('ECOLAB_SNOWFLAKE_DATABASE', 'POV_DBT_DEV_WRKS_DB') }}"
+      warehouse: "{{ env_var('ECOLAB_SNOWFLAKE_WAREHOUSE', 'DMA_ECOLAB') }}"
+      schema: "{{ env_var('ECOLAB_SNOWFLAKE_SCHEMA', 'PUBLIC') }}"
+      threads: 4

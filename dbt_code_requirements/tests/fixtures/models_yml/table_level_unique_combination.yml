@@ -1,0 +1,15 @@
+version: 2
+models:
+  - name: stg_ebs__materials
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - source_sys_cd
+            - material_cd
+    columns:
+      - name: source_sys_cd
+        data_type: varchar
+        tests:
+          - not_null
+      - name: material_cd
+        data_type: varchar

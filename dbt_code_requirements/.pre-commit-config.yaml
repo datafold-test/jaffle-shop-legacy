@@ -1,0 +1,359 @@
+# Each hook below corresponds to a rule traced back to a wiki page.
+# Source codes (see REQUIREMENTS.md "Wiki source codes"):
+#   clean-code     → https://ecolabdev.visualstudio.com/EDP-DBT/_wiki/wikis/Ecolab%20dbt%20Onboarding%20Wiki/319/020-clean-code-principles-for-dbt-projects
+#   staging-layer  → https://ecolabdev.visualstudio.com/EDP-DBT/_wiki/wikis/Ecolab%20dbt%20Onboarding%20Wiki/322/030-staging-layer
+#   intermediate-layer → https://ecolabdev.visualstudio.com/EDP-DBT/_wiki/wikis/Ecolab%20dbt%20Onboarding%20Wiki/323/040-intermediate-layer
+#   marts-layer       → https://ecolabdev.visualstudio.com/EDP-DBT/_wiki/wikis/Ecolab%20dbt%20Onboarding%20Wiki/324/050-marts-layer
+#   sources-yml       → internal staging-sources spec; wiki link TBD
+#   base-model-migration → https://ecolabdev.visualstudio.com/EDP-DBT/_wiki/wikis/Ecolab%20dbt%20Projects%20Wiki/328/01_base_model_migration
+# Tag new hooks with the relevant code in the comment above each entry.
+
+repos:
+  # Auto-fix hooks run first — they mutate files in place. Subsequent lint
+  # hooks then see the fixed content, so a single `pre-commit run` cycle
+  # both repairs trivial findings and reports anything still wrong.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^(_migration/|dbt_packages/|target/|logs/|\.venv/|\.git/)
+      - id: end-of-file-fixer
+        exclude: ^(_migration/|dbt_packages/|target/|logs/|\.venv/|\.git/)
+
+  # sqlfluff-fix runs through the same placeholder-skipping wrapper as
+  # sqlfluff-lint below: scaffold-stage `TODO(translation):` placeholders
+  # aren't final SQL, so fixing them (e.g. rewriting their CV11 casts) just
+  # churns files the translation goal will overwrite — and would fail CI on
+  # otherwise-untranslated bundles. Local hook (not the upstream sqlfluff
+  # repo hook) so it can call the wrapper script; sqlfluff is pinned via
+  # additional_dependencies to match the lint hook.
+  - repo: local
+    hooks:
+      - id: sqlfluff-fix
+        name: "sqlfluff-fix (skips TODO(translation): placeholders)"
+        entry: scripts/skip_placeholders.sh sqlfluff fix
+        language: python
+        additional_dependencies:
+          - sqlfluff==4.2.1
+          - dbt-snowflake
+          - sqlfluff-templater-dbt==4.2.1
+        files: \.sql$
+        exclude: ^(_migration/|analyses/generate/|models/audit/|dbt_packages/|target/|\.venv/|\.git/)
+
+  # sqlfluff-lint runs through a wrapper that drops `TODO(translation):` placeholder
+  # files from the file list — scaffold-stage placeholders aren't valid final-state
+  # SQL and would otherwise gate the PR. The translation goal replaces them with
+  # real SQL, at which point sqlfluff-lint runs normally. Project-owned Python
+  # hooks (e.g. check_staging_model_refs.py) handle their own placeholder skip
+  # in-code.
+  - repo: local
+    hooks:
+      - id: sqlfluff-lint
+        name: "sqlfluff-lint (skips TODO(translation): placeholders)"
+        entry: scripts/skip_placeholders.sh sqlfluff lint
+        language: python
+        additional_dependencies:
+          - sqlfluff==4.2.1
+          - dbt-snowflake
+          - sqlfluff-templater-dbt==4.2.1
+        files: \.sql$
+        exclude: ^(_migration/|analyses/generate/|models/audit/|dbt_packages/|target/|\.venv/|\.git/)
+
+  # format-yaml: ruamel round-trip auto-fixer (replaces yamlfix). Normalizes
+  # indent (2-space, incl. sequences), quotes, and hard-wraps long plain scalars
+  # to <= 120, BUT — unlike yamlfix — preserves the author's block/flow choice,
+  # so a block `combination_of_columns` survives (ADO 166364). Runs first so the
+  # yamllint pass below sees the fixed content. Pure Python (ruamel only).
+  - repo: local
+    hooks:
+      - id: format-yaml
+        name: Format YAML (ruamel round-trip; preserves block/flow, width 80)
+        entry: python scripts/project/format_yaml.py
+        language: python
+        # Pinned exactly: ruamel's round-trip output varies across patch
+        # releases, so an unpinned range would reformat files in CI that a
+        # different local version considered canonical. Bump deliberately.
+        additional_dependencies: ["ruamel.yaml==0.18.5"]
+        files: \.(ya?ml)$
+        # profiles.yml is excluded: it holds long `{{ env_var(...) }}` jinja
+        # connection strings that width-80 wrapping would break mid-expression.
+        exclude: ^(dbt_packages/|target/|\.venv/|\.git/|\.pre-commit-config\.yaml$|\.yamllint\.yml$|package-lock\.yml$|profiles\.yml$)
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.35.1
+    hooks:
+      - id: yamllint
+        args: [-c, .yamllint.yml]
+        files: \.(ya?ml)$
+        exclude: ^(dbt_packages/|target/|\.venv/|\.git/|\.pre-commit-config\.yaml$|\.yamllint\.yml$)
+
+  - repo: local
+    hooks:
+      - id: profiles-yml
+        name: profiles.yml exists at project root with a default target (datafold integration)
+        entry: python scripts/project/check_profiles_yml.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: no-snowflake-streams
+        name: No Snowflake streams
+        entry: python scripts/project/check_no_snowflake_streams.py
+        language: system
+        files: \.sql$
+        exclude: ^(_migration/|dbt_packages/|target/)
+
+      - id: no-forbidden-tables
+        name: No _STM/_STAGE/_TEMP/_KEY_MAP technical tables as sources or targets
+        entry: python scripts/project/check_forbidden_models.py
+        language: system
+        files: (\.sql$|^models/.*/_.*__sources\.yml$)
+        exclude: ^(_migration/|dbt_packages/|target/)
+
+      - id: no-ib-tables
+        name: No ib_ tables as sources or targets (hard constraint)
+        entry: python scripts/project/check_no_ib_tables.py
+        language: system
+        files: (\.sql$|^models/.*/_.*__sources\.yml$)
+        exclude: ^(_migration/|dbt_packages/|target/)
+
+      - id: audit-columns-on-table-models
+        name: add_audit_columns required on table/incremental models
+        entry: python scripts/model/check_audit_columns.py
+        language: system
+        files: ^models/.*\.sql$
+        exclude: ^(models/staging/|models/intermediate/|models/audit/)
+
+      - id: no-select-star-in-import-cte
+        name: Import CTEs must list specific columns (no `select *`)
+        entry: python scripts/model/check_no_select_star_in_import_cte.py
+        language: system
+        files: ^models/.*\.sql$
+        exclude: ^(_migration/|models/audit/)
+
+      - id: refs-only-in-top-import-ctes
+        name: '{{ ref() }} must appear only in top-of-file import CTEs'
+        entry: python scripts/model/check_ref_at_top.py
+        language: system
+        files: ^models/.*\.sql$
+        exclude: ^(_migration/|models/audit/)
+
+      - id: select-star-from-final
+        name: Last statement must be `select * from <cte>`
+        entry: python scripts/model/check_select_star_final.py
+        language: system
+        files: ^models/.*\.sql$
+        exclude: ^(_migration/|models/audit/)
+
+      # clean-code / staging-layer / marts-layer + ADO review (threads 166351-166355):
+      # file-path header, `-- imports`/`-- transformations`/`-- final select`
+      # section markers, and no redundant pass-through final CTE.
+      - id: model-skeleton
+        name: Model skeleton — file-path header, section markers, no redundant final CTE
+        entry: python scripts/model/check_model_skeleton.py
+        language: system
+        files: ^models/.*\.sql$
+        exclude: ^(_migration/|models/audit/)
+
+      # Disabled: clean-code wiki says "no business filters in staging", but the
+      # `staging-layer` page (and conversation with Tomasz) allow `where` for
+      # dropping invalid rows and `case when` for bucketing. A SQL grep can't
+      # tell those apart from real business logic, so this is reviewer-only.
+      # Real business logic almost always manifests as a join or aggregation,
+      # which `check_staging_no_joins.py` / `check_staging_no_aggregations.py`
+      # already catch. See REQUIREMENTS.md for the rule's current status.
+      # - id: staging-no-business-logic
+      #   name: Staging models may not contain `where` / `case when`
+      #   entry: python scripts/staging/check_staging_no_business_logic.py
+      #   language: system
+      #   files: ^models/staging/.*\.sql$
+
+      - id: union-all-not-union
+        name: Prefer `union all` over bare `union`
+        entry: python scripts/model/check_union_all.py
+        language: system
+        files: \.sql$
+        exclude: ^(_migration/|dbt_packages/|target/|models/audit/)
+
+      # --- staging-layer rules ---
+
+      - id: source-macro-only-in-staging
+        name: '{{ source() }} only allowed in models/staging/**'
+        entry: python scripts/staging/check_source_macro_outside_staging.py
+        language: system
+        files: \.sql$
+        exclude: ^(models/staging/|models/audit/|_migration/|dbt_packages/|target/)
+
+      - id: staging-filename
+        name: Staging filenames must be stg_<source>__<entity>.sql (or base_)
+        entry: python scripts/staging/check_staging_filename.py
+        language: system
+        files: ^models/staging/.*\.sql$
+
+      - id: staging-required-yml-files
+        name: Each models/staging/<source>/ needs _<src>__docs.md / __models.yml / __sources.yml
+        entry: python scripts/staging/check_staging_required_yml_files.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: staging-model-refs
+        name: Staging models have 1:1 source OR only ref('base_...')
+        entry: python scripts/staging/check_staging_model_refs.py
+        language: system
+        files: ^models/staging/.*\.sql$
+
+      - id: staging-no-joins
+        name: No joins in staging unless composing base models
+        entry: python scripts/staging/check_staging_no_joins.py
+        language: system
+        files: ^models/staging/.*\.sql$
+
+      - id: staging-no-aggregations
+        name: No aggregations in staging models
+        entry: python scripts/staging/check_staging_no_aggregations.py
+        language: system
+        files: ^models/staging/.*\.sql$
+
+      - id: models-yml-contents
+        name: _*__models.yml — every model must have unique, ≥1 not_null, and data_type per column
+        entry: python scripts/model/check_models_yml.py
+        language: system
+        files: ^models/.*__models\.yml$
+        exclude: ^(dbt_packages/|target/)
+
+      - id: staging-sources-yml
+        name: Source YML must declare freshness=25h, unique, not_null, and data_type per column
+        entry: python scripts/staging/check_staging_sources_yml.py
+        language: system
+        files: ^models/staging/.*/_.*__sources\.yml$
+
+      # --- ADO #37208 YAML-hygiene rules (sources/models companions) ---
+
+      - id: no-redundant-identifier
+        name: Source tables must not set `identifier` equal to the table name (ADO 166357)
+        entry: python scripts/staging/check_no_redundant_identifier.py
+        language: system
+        files: ^models/staging/.*/_.*__sources\.yml$
+
+      - id: lowercase-data-types
+        name: YAML `data_type` values must be lowercase (ADO 166358)
+        entry: python scripts/model/check_lowercase_data_types.py
+        language: system
+        files: ^models/.*__(sources|models)\.yml$
+        exclude: ^(dbt_packages/|target/)
+
+      - id: description-no-materialization
+        name: Model descriptions must not state materialization type / migration history (ADO 166385)
+        entry: python scripts/model/check_description_no_materialization.py
+        language: system
+        files: ^models/.*__models\.yml$
+        exclude: ^(dbt_packages/|target/)
+
+      - id: combination-of-columns-block
+        name: '`combination_of_columns` must be a block list, not inline [...] (ADO 166364)'
+        entry: python scripts/model/check_combination_of_columns_block.py
+        language: system
+        files: ^models/.*__(sources|models)\.yml$
+        exclude: ^(dbt_packages/|target/)
+
+      - id: staging-view-materialization
+        name: Staging models must not override materialization to table/incremental
+        entry: python scripts/staging/check_staging_view_materialization.py
+        language: system
+        files: ^models/staging/.*\.sql$
+
+      # --- intermediate-layer rules ---
+
+      - id: intermediate-filename
+        name: Intermediate filenames start with int_<grouping> matching parent dir
+        entry: python scripts/intermediate/check_intermediate_filename.py
+        language: system
+        files: ^models/intermediate/.*\.sql$
+
+      - id: intermediate-required-yml-file
+        name: Each models/intermediate/<grouping>/ needs _int_<grouping>__models.yml
+        entry: python scripts/intermediate/check_intermediate_required_yml_file.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: intermediate-materialization
+        name: Intermediate models must be ephemeral or view (not table/incremental)
+        entry: python scripts/intermediate/check_intermediate_materialization.py
+        language: system
+        files: ^models/intermediate/.*\.sql$
+
+      # --- marts-layer rules ---
+
+      - id: marts-filename
+        name: Marts filenames must start with dim_ or fct_ (no legacy _DIM_G/_FACT_G)
+        entry: python scripts/marts/check_marts_filename.py
+        language: system
+        files: ^models/marts/.*\.sql$
+
+      - id: marts-materialization
+        name: Marts models must be table or incremental (not view/ephemeral)
+        entry: python scripts/marts/check_marts_materialization.py
+        language: system
+        files: ^models/marts/.*\.sql$
+
+      - id: marts-no-manual-union
+        name: Use dbt_utils.union_relations instead of manual `union all` of refs
+        entry: python scripts/marts/check_marts_no_manual_union.py
+        language: system
+        files: ^models/marts/.*\.sql$
+
+      - id: marts-required-yml-file
+        name: models/marts/_marts__models.yml must exist when marts SQL exists
+        entry: python scripts/marts/check_marts_required_yml_file.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      # marts-layer + ADO review (thread 166394, "major"): every mart model must
+      # declare public access and an enforced contract.
+      - id: marts-contract
+        name: Marts models must declare config.access=public and contract.enforced=true
+        entry: python scripts/marts/check_marts_contract.py
+        language: system
+        files: ^models/marts/.*__models\.yml$
+        exclude: ^(dbt_packages/|target/)
+
+      - id: marts-no-manual-surrogate-key
+        name: Use dbt_utils.generate_surrogate_key — no hand-rolled md5/sha2/hash in marts
+        entry: python scripts/marts/check_marts_no_manual_surrogate_key.py
+        language: system
+        files: ^models/marts/.*\.sql$
+
+      - id: marts-audit-baseline
+        name: Every mart needs a models/audit/<legacy_table>.sql baseline view
+        entry: python scripts/marts/check_marts_audit_baseline.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      # --- migration folder ---
+
+      - id: migration-folder-structure
+        name: _migration/ folder must follow the standard structure (legacy/, diff_report.csv, reconciliation_report.md, legacy_to_dbt_mapping.csv, README.md)
+        entry: python scripts/project/check_migration_folder_structure.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      # --- git hooks ---
+
+      - id: branch-name
+        name: Branch names must be feature/, fix/, or refactor/
+        entry: python scripts/project/check_branch_name.py
+        language: system
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true
+
+      - id: commit-message
+        name: Commit message must be in imperative mood
+        entry: python scripts/project/check_commit_message.py
+        language: system
+        stages: [commit-msg]

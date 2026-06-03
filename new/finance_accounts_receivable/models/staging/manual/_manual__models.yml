@@ -1,0 +1,89 @@
+---
+version: 2
+models:
+  - name: stg_manual__aging_bucket
+    description: Staging model for manual aging bucket seed data. 1:1 passthrough
+      from IA_AGING_BUCKET_MANUAL.
+    columns:
+      - name: AGING_BUCKET_ID
+        description: ''
+        data_type: number
+        data_tests: [unique, not_null]
+      - name: AGING_BUCKET
+        description: ''
+        data_type: text
+      - name: AGING_1_DAYS
+        description: ''
+        data_type: text
+      - name: AGING_31_DAYS
+        description: ''
+        data_type: text
+      - name: AGING_61_DAYS
+        description: ''
+        data_type: text
+      - name: AGING_91_DAYS
+        description: ''
+        data_type: text
+      - name: PD_1_90_DAYS
+        description: ''
+        data_type: text
+      - name: AGING_BAD_DEBT
+        description: ''
+        data_type: text
+      - name: AGING_MONTH_END
+        description: ''
+        data_type: text
+      - name: AGING_30_DAY_INCREMENTS
+        description: ''
+        data_type: text
+      - name: FIN_AGING
+        description: ''
+        data_type: text
+      - name: AUD_SOURCE_FILE_NAME
+        description: ''
+        data_type: text
+      - name: AUD_SOURCE_CREATED_DTTIME
+        description: ''
+        data_type: timestamp_ntz
+      - name: AUD_CDC_FLAG
+        description: ''
+        data_type: text
+      - name: AUD_CREATED_DTTM
+        description: ''
+        data_type: timestamp_ntz
+      - name: AUD_FILE_NAME
+        description: ''
+        data_type: text
+      - name: AUD_PRIMARY_KEY_MD5_VALUE
+        description: ''
+        data_type: text
+      - name: AUD_NON_PRIMARY_KEY_MD5_VALUE
+        description: ''
+        data_type: text
+      - name: AUD_REGION_CD
+        description: ''
+        data_type: text
+      - name: AUD_SOURCE_SYSTEM_NM
+        description: ''
+        data_type: text
+      - name: AUD_COUNTRY_CD
+        description: ''
+        data_type: text
+      - name: AUD_SOURCE_SUBJECT_AREA
+        description: ''
+        data_type: text
+      - name: AUD_COMPANY_CD
+        description: ''
+        data_type: text
+      - name: AUD_LZ_FILE_NAME
+        description: ''
+        data_type: text
+      - name: AUD_LZ_CREATED_DTTM
+        description: ''
+        data_type: timestamp_ntz
+      - name: AUD_IL_CREATED_DTTM
+        description: ''
+        data_type: timestamp_ntz
+      - name: AUD_IL_UPDATED_DTTM
+        description: ''
+        data_type: timestamp_ntz

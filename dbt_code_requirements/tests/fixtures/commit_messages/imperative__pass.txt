@@ -1,0 +1,1 @@
+Add staging models for product domain

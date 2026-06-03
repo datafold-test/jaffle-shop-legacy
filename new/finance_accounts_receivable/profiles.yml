@@ -1,0 +1,41 @@
+---
+# NOTE: This profile is provided for local/manual use. The platform's
+# `run_dbt` tool injects user/password and is INCOMPATIBLE with the
+# Snowflake data source's OAuth / workload-identity auth (fails with
+# `250001: Incorrect username or password`). See README.md for the
+# documented workaround.
+default:
+  # sqlfluff's dbt-templater doesn't honor the DBT_TARGET env var; we read it
+  # here so CI (DBT_TARGET=ci) picks the lint-only `ci` target below.
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: snowflake
+      # Defaults to '' so CI (which uses the `ci` target below) can still
+      # parse this file without ECOLAB_SNOWFLAKE_* set. dbt resolves env_var()
+      # for every target at parse time, not just the selected one.
+      account: "{{ env_var('ECOLAB_SNOWFLAKE_ACCOUNT', '') }}"
+      user: "{{ env_var('ECOLAB_SNOWFLAKE_USER', '') }}"
+      private_key_path: "{{ env_var('ECOLAB_SNOWFLAKE_PRIVATE_KEY_PATH', '') }}"
+      private_key_passphrase: "{{ env_var('ECOLAB_SNOWFLAKE_PRIVATE_KEY_PASSPHRASE', '') }}"
+      role: "{{ env_var('ECOLAB_SNOWFLAKE_ROLE', 'DMA_ECOLAB') }}"
+      database: "{{ env_var('ECOLAB_SNOWFLAKE_DATABASE', 'POV_DBT_DEV_WRKS_DB') }}"
+      warehouse: "{{ env_var('ECOLAB_SNOWFLAKE_WAREHOUSE', 'DMA_ECOLAB') }}"
+      schema: "{{ env_var('ECOLAB_SNOWFLAKE_SCHEMA', 'PUBLIC') }}"
+      threads: 4
+    # CI target — sqlfluff's dbt-templater unconditionally opens an adapter
+    # connection during compile (it always runs `adapter.acquire_connection`,
+    # not just when a macro introspects). Ecolab Snowflake isn't reachable
+    # from public CI runners, so CI uses Datafold's dev Snowflake instead.
+    # No models in these bundles introspect, so this connection is opened
+    # and never queried; the data on the other end is irrelevant.
+    ci:
+      type: snowflake
+      account: "{{ env_var('LINT_SF_ACCOUNT') }}"
+      user: "{{ env_var('LINT_SF_USER') }}"
+      password: "{{ env_var('LINT_SF_PASSWORD') }}"
+      role: "{{ env_var('LINT_SF_ROLE') }}"
+      database: "{{ env_var('LINT_SF_DATABASE') }}"
+      warehouse: "{{ env_var('LINT_SF_WAREHOUSE') }}"
+      schema: "{{ env_var('LINT_SF_SCHEMA') }}"
+      threads: 1
